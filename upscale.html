@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Upscale Sequence</title>
+<meta name="description" content="Upscale Sequence skaliert Anime-Clips für deine Edits auf bis zu 8K und macht sie mit KI-Zwischenbildern flüssig bis 120 fps – kostenlos und lokal auf deiner Nvidia-Grafikkarte.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="upscale">
+<header class="site-head">
+  <div class="wrap">
+    <a class="site-brand" href="index.html" aria-label="Sequence – Startseite">
+      <img class="mark" src="assets/wordmark.png" alt="Sequence">
+      <span class="tag">Werkzeuge für deine Anime-Edits</span>
+    </a>
+    <div class="site-nav">
+      <a class="home-link" href="index.html" aria-label="Startseite"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h4.5v-5.5h3V20H18V9.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg></a>
+    <nav class="switch" aria-label="Programme">
+      <a class="up" href="upscale.html" aria-current="page">Upscale</a>
+      <a class="au" href="audio.html">Audio</a>
+    </nav>
+    </div>
+  </div>
+</header>
+
+
+<header class="app-head" id="top">
+  <div class="wrap">
+    <div class="brand">
+      <img class="up" src="assets/upscale.png" alt="Upscale">
+      <img class="word on-dark" src="assets/wordmark.png" alt="Sequence">
+      <img class="word on-light" src="assets/wordmark_dark.png" alt="">
+    </div>
+    <div class="sub">Hier startet deine Anime-Sequence · Anime-Clips bis 8K und 120 fps für deine Edits</div>
+  </div>
+</header>
+
+<div class="modebar">
+  <div class="wrap">
+    <span aria-hidden="true"></span>
+    <div class="title">Upscale Sequence 1.2.0</div>
+    <nav aria-label="Seiten-Navigation">
+      <a class="btn grey" href="#funktionen">Funktionen</a>
+      <a class="btn grey" href="#faq">FAQ</a>
+      <a class="btn" href="#download">Download</a>
+    </nav>
+  </div>
+</div>
+
+<main>
+  <!-- Zuerst nur das Logo – auf der leeren Vorschaufläche wie im Programm -->
+  <section class="intro" aria-label="Upscale Sequence">
+    <span class="cap l">Original</span>
+    <span class="cap r">Ergebnis</span>
+    <div class="stack">
+      <img class="logo" src="assets/logo.png" alt="Upscale-Sequence-Logo">
+      <img class="up" src="assets/upscale.png" alt="Upscale">
+      <img class="word" src="assets/wordmark_big.png" alt="Sequence">
+      <a class="hint" href="#start">⌄ weiter</a>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <!-- Arbeitsbereich: Vorschau + Warteschlange links, Panel rechts -->
+    <section class="workspace" id="start">
+      <div class="col">
+        <div class="card preview" data-view="slider">
+          <div class="card-head">
+            <span class="card-title">Vorschau · Bild</span>
+            <div class="tools" role="group" aria-label="Ansicht">
+              <button class="toggle" type="button" id="view-side" aria-pressed="false">Nebeneinander</button>
+              <button class="toggle" type="button" id="view-slider" aria-pressed="true">Schieberegler</button>
+            </div>
+          </div>
+          <div class="canvas">
+            <div class="ba" id="ba">
+              <img class="before" src="assets/pepper_before.jpg" alt="Vorher: kleines, komprimiertes Bild">
+              <div class="after"><img src="assets/pepper_after.jpg" alt="Nachher: mit Upscale Sequence hochskaliert"></div>
+              <div class="line"></div>
+              <div class="knob">⇆</div>
+              <span class="cap-tag l">Original</span>
+              <span class="cap-tag r">Ergebnis</span>
+            </div>
+            <div class="side" id="side">
+              <figure><img id="side-before" src="assets/pepper_before.jpg" alt="Vorher"><span class="cap-tag l">Original</span></figure>
+              <figure><img id="side-after" src="assets/pepper_after.jpg" alt="Nachher"><span class="cap-tag l">Ergebnis</span></figure>
+            </div>
+          </div>
+          <div class="note">Links: Ausgangsbild verkleinert und stark komprimiert · Rechts: Real-ESRGAN Anime 6B, 4× · Regler ziehen oder ←/→</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="card-title">Warteschlange</span><span class="note" style="margin:0">3 Dateien · Zeile anklicken</span></div>
+          <div class="queue-wrap">
+            <table class="queue" aria-label="Beispiele">
+              <thead><tr><th>Datei</th><th>Quelle</th><th>Ziel</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr data-set="pepper" aria-selected="true" tabindex="0"><td>gesicht.png</td><td>180×240</td><td>720×960</td><td>✔ Fertig</td></tr>
+                <tr data-set="guard" aria-selected="false" tabindex="0"><td>szene.png</td><td>315×217</td><td>1260×868</td><td>✔ Fertig</td></tr>
+                <tr data-set="cover" aria-selected="false" tabindex="0"><td>close-up.png</td><td>255×232</td><td>1020×928</td><td>✔ Fertig</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="tabs" role="tablist">
+          <button class="btn" type="button" role="tab" id="tab-up" aria-pressed="true" aria-selected="true">Upscaling</button>
+          <button class="btn" type="button" role="tab" id="tab-col" aria-pressed="false" aria-selected="false">Colour</button>
+        </div>
+        <div class="panel-page" id="page-up">
+          <div class="col">
+            <div class="section">
+              <h1>Hier startet deine <em>Anime-Sequence</em></h1>
+              <p>Mach deine Anime-Clips fit fürs Edit: bis zu 8K mit KI-Modellen, die nur für Anime
+                trainiert sind, und flüssig bis 120 fps. Kostenlos und lokal auf deiner Grafikkarte.</p>
+              <a class="btn big" href="#download">Kostenlos herunterladen</a>
+              <p class="note">Windows 10/11 · Nvidia · kein Abo · kein Wasserzeichen · keine Cloud</p>
+            </div>
+            <div class="section">
+              <h2>Ziel</h2>
+              <select id="target" aria-label="Zielauflösung">
+                <option>Full HD 1080p</option><option>4K UHD</option><option>6K</option><option selected>8K UHD</option>
+              </select>
+              <p class="note" id="target-hint">1920×1080 → 7680×4320 · 16-mal so viele Pixel</p>
+              <div class="label">Bildrate</div>
+              <select id="fps" aria-label="Bildrate">
+                <option>Original (beibehalten)</option><option>30 fps</option><option selected>60 fps</option><option>120 fps</option>
+              </select>
+              <p class="note">Mehr Bilder als das Original = KI-Zwischenbilder (RIFE 4.6), ohne Mischbilder an Szenenschnitten.</p>
+            </div>
+            <div class="section">
+              <h2>KI-Modell</h2>
+              <select id="model" aria-label="KI-Modell"></select>
+              <p class="note" id="model-hint"></p>
+              <div class="lic" id="model-lic"></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel-page" id="page-col" hidden>
+          <div class="col">
+            <div class="section">
+              <h2>Farbkorrektur</h2>
+              <p>Looks, Farbräder (Lift / Gamma / Gain), Kurven, HSL, LUTs und Scopes – die Farbe ändert
+                sich live, ohne neue KI-Berechnung.</p>
+            </div>
+            <div class="section"><img src="assets/feat_colour.jpg" alt="Colour-Seite mit Looks, Grundkorrektur und Farbrädern"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bewegung -->
+    <section class="card" id="bewegung" aria-label="Flüssige Bewegung">
+      <div class="card-head">
+        <span class="card-title">Vorschau · Video – von ruckeligen 12 fps auf flüssige 60 fps</span>
+        <span class="note" style="margin:0">Anime hat oft nur 8–12 echte Bilder pro Sekunde. Upscale Sequence rechnet die fehlenden Zwischenbilder.</span>
+      </div>
+      <div class="video-canvas">
+        <video id="clip" src="assets/fps_compare.mp4" poster="assets/fps_poster.jpg" muted loop playsinline autoplay
+               aria-label="Vergleich: links 12 fps, rechts 60 fps mit Upscale Sequence"></video>
+      </div>
+      <div class="timeline">
+        <div class="play"><button type="button" id="play" aria-pressed="true" aria-label="Abspielen oder anhalten">■</button>3 Sekunden Vorschau</div>
+        <span class="time" id="t-now">00:00.00</span>
+        <div class="track" id="track" role="slider" aria-label="Zeitleiste" tabindex="0"><div class="head" id="head"></div></div>
+        <span class="time">00:04.00</span>
+      </div>
+    </section>
+
+    <!-- Funktionen -->
+    <div class="bandtitle" id="funktionen">Funktionen für Anime-Clips</div>
+    <section class="features">
+      <div class="feature">
+        <div>
+          <h3>KI-Modelle vergleichen</h3>
+          <p>Real-CUGAN, Real-ESRGAN Anime, AniScale 2, Ani4K und AniSD: für jede Quelle das passende Modell.
+            Im Modellvergleich sieht man zwei Modelle nebeneinander auf demselben Bild.</p>
+          <ul><li>alte DVD-Anime, moderne Blu-rays, verrauschte Uploads</li><li>AniScale 2 Refiner: repariert Linien oder macht sie dünner</li></ul>
+        </div>
+        <div class="shot"><img src="assets/feat_models.jpg" alt="Modellvergleich: Real-ESRGAN Anime 6B neben Real-CUGAN 2x"></div>
+      </div>
+      <div class="minis">
+        <div class="card"><h4>Szenen-Automatik</h4><p>Misst jede Szene und passt Entrauschen und Schärfe an – verrauschte Szenen werden stärker gereinigt, saubere geschont.</p></div>
+        <div class="card"><h4>Mit Farbkorrektur</h4><img class="wheels" src="assets/wheels.jpg" alt="Farbräder Lift, Gamma und Gain"></div>
+        <div class="card"><h4>Auch für Bilder</h4><p>Screenshots und Artworks mit denselben Anime-Modellen und Farbwerkzeugen – als PNG, JPG oder WebP.</p></div>
+      </div>
+    </section>
+
+    <!-- So einfach -->
+    <div class="bandtitle">Erst die Clips, dann das Edit</div>
+    <section class="steps" aria-label="So einfach">
+      <div class="card"><h4>Clips einfügen</h4><p>Alle Szenen für dein Edit in Upscale Sequence einfügen – beliebig viele auf einmal. So bleiben Blur, Glow und Grain im fertigen Edit unangetastet.</p></div>
+      <div class="card"><h4>Einstellungen speichern</h4><p>Modell, Auflösung, fps und Farbe einstellen – oder einfach das Profil „Empfohlen“. Du kannst deine eigenen Einstellungen auch speichern und mit einem Klick wiederverwenden.</p></div>
+      <div class="card"><h4>Verarbeitung starten</h4><p>Die fertigen 4K/8K-Clips landen in deinem Ordner, bereit für After Effects &amp; Co.</p></div>
+    </section>
+
+    <!-- Download wie die Fußleiste der App -->
+    <section class="footerbar" id="download" aria-label="Download">
+      <h2>Voraussetzungen und Einrichtung</h2>
+      <div class="status"><span>Bereit · Upscale Sequence 1.2.0 für Windows</span><span class="eta">kostenlos · ohne Anmeldung · ohne Wasserzeichen</span></div>
+      <div class="progress" aria-hidden="true"><span></span></div>
+<div class="log"><span class="ac">▶ Upscale Sequence 1.2.0 für Windows · ca. 55 MB (ZIP)</span>
+<span class="ok">✔</span> Windows 10 / 11, 64 Bit
+<span class="ok">✔</span> Nvidia-Grafikkarte ab GTX 10xx (empfohlen RTX, 8 GB+)
+<span class="ok">✔</span> ca. 6 GB Speicher für die KI-Umgebung
+<span class="ok">✔</span> Internet nur einmalig zum Einrichten
+<span class="mu">■ Der Download wird in Kürze freigeschaltet.</span></div>
+      <ol class="setup">
+        <li><span class="num">1</span><span>ZIP herunterladen und in einen Ordner entpacken.</span></li>
+        <li><span class="num">2</span><span><b>Sequence.exe</b> starten (das ist Upscale Sequence).</span></li>
+        <li><span class="num">3</span><span>Auf das Zahnrad ⚙ klicken und „Einrichten“ wählen. Das passiert nur einmal und lädt die KI-Umgebung (ca. 5 GB).</span></li>
+      </ol>
+      <div class="actions">
+        <div class="left"><a class="btn grey" href="#faq">FAQ</a><a class="btn grey" href="#funktionen">Funktionen</a></div>
+        <span class="btn big soon" aria-disabled="true">Download in Kürze</span>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <div class="bandtitle" id="faq">Häufige Fragen</div>
+    <section class="faq">
+      <details><summary>Ist Upscale Sequence wirklich kostenlos?</summary>
+        <p>Ja – ohne Abo, ohne Wasserzeichen, ohne Anmeldung. Einige KI-Modelle (in der App mit ✖ markiert) erlauben nur nicht-kommerzielle Nutzung; Real-CUGAN und Real-ESRGAN sind auch kommerziell erlaubt.</p></details>
+      <details><summary>Warum einzelne Clips statt dem fertigen Edit?</summary>
+        <p>Im fertigen Edit sind Blur, Glow, Grain und Übergänge gewollt – die KI würde sie „reparieren“. Wenn du die Szenen vorher hochskalierst, bekommst du scharfes Material und behältst im Edit die volle Kontrolle.</p></details>
+      <details><summary>Läuft das auch mit AMD- oder Intel-Grafik?</summary>
+        <p>Upscale Sequence läuft aktuell nur mit Nvidia-Grafikkarten (CUDA), ab der GTX-10-Serie.</p></details>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">
+      <img class="up" src="assets/upscale.png" alt="Upscale">
+      <img class="word on-dark" src="assets/wordmark.png" alt="Sequence">
+      <img class="word on-light" src="assets/wordmark_dark.png" alt="">
+    </div>
+    <div class="credits">
+      KI-Modelle: Real-ESRGAN (BSD-3) · Real-CUGAN (MIT) · RIFE (MIT) · AniScale 2, Ani4K, AniSD (Sirosky, CC BY-NC 4.0)<br>
+      Videoverarbeitung: FFmpeg · KI: PyTorch, TensorRT<br>
+      Beispielbilder: <a href="https://www.peppercarrot.com" target="_blank" rel="noopener">Pepper&amp;Carrot</a> von David Revoy, CC BY 4.0 (verkleinert, komprimiert und hochskaliert)
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // ---------- Vorher/Nachher-Regler ----------
+  const box = document.getElementById("ba");
+  const after = box.querySelector(".after");
+  const line = box.querySelector(".line");
+  const knob = box.querySelector(".knob");
+  const before = box.querySelector(".before");
+  const afterImg = after.querySelector("img");
+  let pos = 30, dragging = false;
+  function set(p) {
+    pos = Math.max(0, Math.min(100, p));
+    after.style.clipPath = "inset(0 0 0 " + pos + "%)";
+    line.style.left = knob.style.left = pos + "%";
+  }
+  // Vorschau nie höher als ~65 % des Fensters (Hochformat sonst riesig)
+  function fit() {
+    const w = before.naturalWidth, h = before.naturalHeight;
+    if (!w || !h) return;
+    box.style.maxWidth = Math.min(760, Math.round(window.innerHeight * 0.65 * w / h)) + "px";
+  }
+  before.addEventListener("load", fit);
+  window.addEventListener("resize", fit);
+  if (before.complete) fit();
+  function fromEvent(e) { const r = box.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); }
+  // Maus: sofort ziehen. Touch: erst wenn deutlich zur Seite gewischt wird – senkrechtes
+  // Wischen scrollt die Seite (touch-action: pan-y), der Regler bleibt stehen.
+  let start = null;
+  box.addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse") { dragging = true; box.setPointerCapture(e.pointerId); fromEvent(e); }
+    else start = { x: e.clientX, y: e.clientY, id: e.pointerId };
+  });
+  box.addEventListener("pointermove", e => {
+    if (dragging) { fromEvent(e); return; }
+    if (!start || e.pointerId !== start.id) return;
+    const dx = Math.abs(e.clientX - start.x), dy = Math.abs(e.clientY - start.y);
+    if (dx > 8 && dx > dy * 1.5) { dragging = true; box.setPointerCapture(e.pointerId); fromEvent(e); }
+    else if (dy > 8) start = null;
+  });
+  const stop = () => { dragging = false; start = null; };
+  box.addEventListener("pointerup", stop);
+  box.addEventListener("pointercancel", stop);
+  box.tabIndex = 0; box.setAttribute("role", "slider"); box.setAttribute("aria-label", "Vorher/Nachher-Regler");
+  box.addEventListener("keydown", e => { if (e.key === "ArrowLeft") set(pos - 5); if (e.key === "ArrowRight") set(pos + 5); });
+  set(pos);
+
+  // ---------- Ansicht: Nebeneinander / Schieberegler ----------
+  const preview = document.querySelector(".preview");
+  const vSide = document.getElementById("view-side"), vSlider = document.getElementById("view-slider");
+  function view(mode) {
+    preview.dataset.view = mode;
+    vSide.setAttribute("aria-pressed", String(mode === "side"));
+    vSlider.setAttribute("aria-pressed", String(mode === "slider"));
+  }
+  vSide.addEventListener("click", () => view("side"));
+  vSlider.addEventListener("click", () => view("slider"));
+
+  // ---------- Warteschlange: Zeile = Beispiel ----------
+  const rows = document.querySelectorAll(".queue tbody tr");
+  function pick(row) {
+    rows.forEach(r => r.setAttribute("aria-selected", "false"));
+    row.setAttribute("aria-selected", "true");
+    const n = row.dataset.set;
+    before.src = document.getElementById("side-before").src = "assets/" + n + "_before.jpg";
+    afterImg.src = document.getElementById("side-after").src = "assets/" + n + "_after.jpg";
+    set(n === "pepper" ? 30 : 50);
+  }
+  rows.forEach(r => {
+    r.addEventListener("click", () => pick(r));
+    r.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(r); } });
+  });
+
+  // ---------- Reiter Upscaling / Colour ----------
+  const tUp = document.getElementById("tab-up"), tCol = document.getElementById("tab-col");
+  function tab(up) {
+    document.getElementById("page-up").hidden = !up;
+    document.getElementById("page-col").hidden = up;
+    tUp.setAttribute("aria-pressed", String(up)); tUp.setAttribute("aria-selected", String(up));
+    tCol.setAttribute("aria-pressed", String(!up)); tCol.setAttribute("aria-selected", String(!up));
+  }
+  tUp.addEventListener("click", () => tab(true));
+  tCol.addEventListener("click", () => tab(false));
+
+  // ---------- Ziel / Modell (wie in der App) ----------
+  const sizes = { "Full HD 1080p": "1920×1080", "4K UHD": "3840×2160", "6K": "5760×3240", "8K UHD": "7680×4320" };
+  const factors = { "Full HD 1080p": "gleich groß", "4K UHD": "4-mal so viele Pixel", "6K": "9-mal so viele Pixel", "8K UHD": "16-mal so viele Pixel" };
+  const target = document.getElementById("target"), targetHint = document.getElementById("target-hint");
+  target.addEventListener("change", () => { targetHint.textContent = "1920×1080 → " + sizes[target.value] + " · " + factors[target.value]; });
+  const models = [
+    ["Real-CUGAN 2x Entrauschen", "Verrauscht · schnell", "Wie Real-CUGAN 2x, entrauscht aber kräftig: entfernt Bildrauschen, Körnung und Kompressionsblöcke. Ideal für alte, verrauschte oder stark komprimierte Clips. Kann sehr feine Details (Haare, Texturen) etwas glätten. Vergrößert 2x pro Durchgang.", true],
+    ["Real-CUGAN 2x", "Natürlich · schnell", "Das Anime-Modell von bilibili in der „konservativen“ Fassung: behält Linien und Struktur des Originals, entfernt Kompression, ohne zu überzeichnen. Gut, wenn das Ergebnis möglichst wie das Original aussehen soll – nur schärfer. Vergrößert 2x pro Durchgang.", true],
+    ["Real-ESRGAN Anime 6B", "Detailreich · langsam", "Sehr kräftig: zeichnet Linien stark nach und erzeugt viele Details, Flächen werden glatt. Gut für sehr unscharfe Quellen. Wirkt bei manchen Szenen überzeichnet oder wie gemalt – dann mit „KI-Stärke“ abmildern oder AniSD DC nehmen. Vergrößert 4x pro Durchgang.", true],
+    ["Real-ESRGAN Anime Video v3", "Einfach · blitzschnell", "Kleines, extrem schnelles Video-Modell: solide Schärfe und saubere Linien, aber weniger Feinheiten als die größeren Modelle. Gut für lange Clips, schnelle Tests und wenn es vor allem schnell gehen soll. Vergrößert 4x pro Durchgang.", true],
+    ["AniScale 2 Compact", "Allrounder · blitzschnell", "Kleine, sehr schnelle Fassung von AniScale 2: ähnlicher, originalgetreuer Look, etwas weniger Feinheiten. Gut für lange Videos und 8K, wenn AniScale 2 zu lange dauert. Vergrößert 2x pro Durchgang.", false],
+    ["AniScale 2", "Allrounder · mittel", "Allrounder für Anime ab ca. 2000: originalgetreu, behandelt Unschärfe und Tiefenschärfe sehr gut, räumt Web- und DVD-Kompression gründlich auf und verfeinert Linien. Beste Qualität, dafür langsamer. Passt gut zum „AniScale 2 Refiner“ (unten). Vergrößert 2x pro Durchgang.", false],
+    ["Ani4K v2", "Modern/HD · schnell", "Für neuere Anime in 720p/1080p (Blu-ray, Streaming): originalgetreu, bewahrt Details und gewollte Tiefenunschärfe, repariert schwache Web-Releases. Schärft eher dezent – ideal für schon gute Quellen auf dem Weg zu 4K. Vergrößert 2x pro Durchgang.", false],
+    ["AniSD DC", "Alt/DVD · schnell", "Für Anime ab ca. 2000 in SD-Qualität (DVD, ältere Web-Releases): entfernt Kompression, Halos und Unschärfe und schärft deutlich – bleibt aber natürlich. Kräftiger als AniScale 2, sanfter als Anime 6B. Vergrößert 2x pro Durchgang.", false]
+  ];
+  const sel = document.getElementById("model"), mHint = document.getElementById("model-hint"), mLic = document.getElementById("model-lic");
+  models.forEach((m, i) => { const o = document.createElement("option"); o.value = i; o.textContent = m[0] + (m[3] ? "" : "  ✖") + "  —  " + m[1]; sel.appendChild(o); });
+  function model() {
+    const m = models[+sel.value];
+    mHint.textContent = m[2];
+    mLic.textContent = m[3] ? "✔ auch kommerziell erlaubt" : "✖ nicht für kommerzielle Zwecke erlaubt";
+    mLic.className = "lic " + (m[3] ? "ok" : "nc");
+  }
+  sel.addEventListener("change", model); model();
+
+  // ---------- Video mit Zeitleiste ----------
+  const clip = document.getElementById("clip"), head = document.getElementById("head"), track = document.getElementById("track");
+  const play = document.getElementById("play"), now = document.getElementById("t-now");
+  function fmt(t) { const s = Math.floor(t), cs = Math.floor((t - s) * 100); return "00:" + String(s).padStart(2, "0") + "." + String(cs).padStart(2, "0"); }
+  function tick() {
+    if (clip.duration) { head.style.left = (clip.currentTime / clip.duration * 100) + "%"; now.textContent = fmt(clip.currentTime); }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  function syncButton() { const on = !clip.paused; play.textContent = on ? "■" : "▶"; play.setAttribute("aria-pressed", String(on)); }
+  play.addEventListener("click", () => { if (clip.paused) clip.play().catch(() => {}); else clip.pause(); });
+  clip.addEventListener("play", syncButton); clip.addEventListener("pause", syncButton);
+  track.addEventListener("click", e => { if (!clip.duration) return; const r = track.getBoundingClientRect(); clip.currentTime = (e.clientX - r.left) / r.width * clip.duration; });
+  track.addEventListener("keydown", e => {
+    if (!clip.duration) return;
+    if (e.key === "ArrowLeft") clip.currentTime = Math.max(0, clip.currentTime - 1 / 60);
+    if (e.key === "ArrowRight") clip.currentTime = Math.min(clip.duration, clip.currentTime + 1 / 60);
+  });
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { clip.pause(); clip.removeAttribute("autoplay"); }
+  syncButton();
+})();
+</script>
+</body>
+</html>
